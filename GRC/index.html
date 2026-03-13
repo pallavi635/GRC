@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityWaste · complete portal</title>
+  <!-- Playfair + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome (icons, no emoji) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- GLOBAL STYLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fafafc;
+      font-family: 'Inter', sans-serif;
+      color: #1e2b2f;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .logo h2, .hero h1, .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* ----- HEADER ----- */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(10, 38, 20, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px -10px rgba(0, 30, 10, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 248, 235, 0.2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo img {
+      width: 70px;
+      height: auto;
+      filter: drop-shadow(0 4px 8px #0a2b14);
+      border-radius: 50%;
+      background: #f5f7e6;
+      padding: 5px;
+    }
+
+    .logo h2 {
+      color: #f5f7e6;
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+
+    .login-buttons a {
+      color: #fcf9e9;
+      margin-left: 2rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      padding: 0.5rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .login-buttons a:hover {
+      border-bottom-color: #ffcd7e;
+      color: #ffeaac;
+    }
+
+    /* ----- NAVIGATION ----- */
+    .navbar {
+      background: #1f3b2c;
+      padding: 1rem 5%;
+      text-align: center;
+      border-bottom: 1px solid #4f6d5c;
+    }
+
+    .navbar a {
+      color: #e5eedb;
+      margin: 0 1.3rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+
+    .navbar a:hover {
+      color: #ffd98c;
+    }
+
+    .active-page {
+      color: #ffd98c !important;
+      border-bottom: 2px solid #ffd98c;
+      padding-bottom: 3px;
+    }
+
+    /* ----- HERO SECTION (used on home) ----- */
+    .hero {
+      text-align: center;
+      padding: 8rem 2rem;
+      background: linear-gradient(rgba(0, 20, 5, 0.65), rgba(0, 30, 8, 0.75)), 
+                  url('https://images.pexels.com/photos/373389/pexels-photo-373389.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+      background-attachment: fixed;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      text-shadow: 0 8px 20px rgba(0, 20, 0, 0.6);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      color: #f0f7e6;
+    }
+
+    .main-btn {
+      padding: 1rem 3rem;
+      background: #ca9248;
+      border: none;
+      color: #161f12;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 15px 25px -8px #1e3a23;
+      transition: 0.2s;
+      border: 1px solid #f5d797;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .main-btn:hover {
+      background: #e0a35c;
+      transform: scale(1.02);
+    }
+
+    /* ----- PAGE HEADER (for internal pages) ----- */
+    .page-header {
+      background: linear-gradient(rgba(0, 40, 20, 0.8), rgba(0, 30, 10, 0.9)), 
+                  url('https://images.pexels.com/photos/313782/pexels-photo-313782.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+      padding: 5rem 2rem;
+      text-align: center;
+      color: white;
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ----- SECTION TITLE ----- */
+    .section-title {
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      color: #1d3d2a;
+      text-align: center;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #b58b5b;
+      margin: 1rem auto 0;
+      border-radius: 4px;
+    }
+
+    /* ----- CARDS GRID ----- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .premium-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -10px rgba(30, 40, 20, 0.2);
+      transition: transform 0.25s;
+      border: 1px solid #e7efe1;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 40px -12px #1f3d28;
+    }
+
+    .premium-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 3px solid #c1ab87;
+    }
+
+    .card-content {
+      padding: 1.8rem 1.5rem 2rem;
+    }
+
+    .card-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+      color: #1f472b;
+    }
+
+    .card-content p {
+      color: #3f5045;
+    }
+
+    /* ----- STATISTICS BAR ----- */
+    .stats-bar {
+      background: linear-gradient(145deg, #1f3b2c 0%, #143120 100%);
+      padding: 4rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4rem;
+      color: white;
+      border-top: 3px solid #dbbc87;
+      border-bottom: 3px solid #b09463;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+    .stat-item h2 {
+      font-size: 3.5rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: #f5ddb6;
+    }
+    .stat-item p {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ----- FORM STYLES (complaint, track, contact) ----- */
+    .form-container {
+      max-width: 700px;
+      margin: 3rem auto;
+      background: white;
+      padding: 3rem;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -10px #b7c9b0;
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #1f3b2c;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid #cbd9c2;
+      border-radius: 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+    }
+
+    /* ----- UPDATES SECTION (home) ----- */
+    .updates {
+      background: #f1f6ed;
+      padding: 5rem 5%;
+    }
+    .updates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+    .update-card {
+      background: white;
+      border-radius: 30px;
+      padding: 1.8rem;
+      box-shadow: 0 10px 20px #d7e4d1;
+    }
+    .update-card h4 {
+      font-size: 1.6rem;
+      color: #1f472b;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: #142112;
+      color: #d9e2cf;
+      padding: 3rem 5% 1.5rem;
+      border-top: 3px solid #897b5f;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 2rem;
+      color: #edd7b0;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.95rem;
+      border-top: 1px solid #576b4b;
+      padding-top: 2rem;
+      color: #b3c6a5;
+    }
+
+    .fa-leaf {
+      color: #b0c99b;
+      margin-right: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="top-header">
+  <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/3076/3076958.png" alt="CityWaste logo">
+    <h2>CityWaste</h2>
+  </div>
+
+  <div class="login-buttons">
+    <a href="user/login.php">Login</a>
+    <a href="user/register.php">Register</a>
+  </div>
+</header>
+<!-- ========== NAVIGATION ========== -->
+<nav class="navbar">
+  <a href="#home" id="nav-home">Home</a>
+  <a href="#services" id="nav-services">Services</a>
+  <a href="#complaint" id="nav-complaint">Complaint</a>
+  <a href="#track" id="nav-track">Track</a>
+  <a href="#recycle" id="nav-recycle">Recycle</a>
+  <a href="#contact" id="nav-contact">Contact</a>
+  <a href="#dashboard" id="nav-dashboard">Dashboard</a>
+</nav>
+
+<!-- ========== PAGE CONTENT (dynamic) ========== -->
+<main id="page-content"></main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3><i class="fas fa-leaf"></i> CityWaste</h3>
+      <p>Municipal corporation · clean city initiative</p>
+      <p>support@citywaste.gov</p>
+      <p>1800-221-332</p>
+    </div>
+    <div style="display:flex; gap:3rem;">
+      <div>
+        <p style="font-weight:600;">Quick links</p>
+        <a href="#" style="color:#c2d6b3; display:block; margin:0.6rem 0;">About</a>
+        <a href="#" style="color:#c2d6b3; display:block; margin:0.6rem 0;">Privacy</a>
+      </div>
+      <div>
+        <p style="font-weight:600;">Services</p>
+        <a href="#" style="color:#c2d6b3; display:block; margin:0.6rem 0;">Complaint</a>
+        <a href="#" style="color:#c2d6b3; display:block; margin:0.6rem 0;">Recycling</a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 CityWaste Reporting System – all rights reserved
+  </div>
+</footer>
+
+<!-- ========== JAVASCRIPT ROUTER (all pages) ========== -->
+<script>
+  (function() {
+    // set active navigation
+    function setActive(pageId) {
+      const navLinks = ['home', 'services', 'complaint', 'track', 'recycle', 'contact', 'dashboard'];
+      navLinks.forEach(id => {
+        const el = document.getElementById(`nav-${id}`);
+        if (el) el.classList.remove('active-page');
+      });
+      const currentLink = document.getElementById(`nav-${pageId}`);
+      if (currentLink) currentLink.classList.add('active-page');
+    }
+
+    // ----- PAGE TEMPLATES (each returns HTML) -----
+    const pages = {
+      // ********** MODIFIED HOME PAGE **********
+      home: `
+        <section class="hero">
+          <h1>Clean streets, proud community</h1>
+          <p>Report garbage issues instantly, track their resolution, and join thousands keeping our city immaculate.</p>
+          <a href="#complaint" class="main-btn">Report now</a>
+        </section>
+        <section style="padding:5rem 5%;">
+          <h2 class="section-title">How we help</h2>
+          <div class="cards-grid">
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Report garbage</h3><p>Geotag & photo – complaint in under a minute.</p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Track progress</h3><p>Live status from assignment to disposal.</p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Recycling centers</h3><p>Find drop‑offs for plastic, e‑waste, glass.</p></div></div>
+            <div class="premium-card"><img src="https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"><div class="card-content"><h3>Clean city</h3><p>Volunteer drives & awareness camps.</p></div></div>
+          </div>
+        </section>
+        <section class="stats-bar">
+          <div class="stat-item"><h2>1,280+</h2><p>Complaints filed</p></div>
+          <div class="stat-item"><h2>1,150+</h2><p>Resolved</p></div>
+          <div class="stat-item"><h2>98%</h2><p>Satisfaction</p></div>
+          <div class="stat-item"><h2>430+</h2><p>Active users</p></div>
+        </section>
+        <section style="padding:5rem 5%; background:white;">
+          <h2 class="section-title">Simple process</h2>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:2rem; text-align:center;">
+            <div><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop" style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid #b58b5b;"><h4>1. Submit</h4></div>
+            <div><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop" style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid #b58b5b;"><h4>2. Assign</h4></div>
+            <div><img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?q=80&w=2070&auto=format&fit=crop" style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid #b58b5b;"><h4>3. Collect</h4></div>
+            <div><img src="https://images.unsplash.com/photo-1575320181282-9afab399332c?q=80&w=2074&auto=format&fit=crop" style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid #b58b5b;"><h4>4. Verify</h4></div>
+          </div>
+        </section>
+        <section class="updates">
+          <h2 class="section-title">Latest updates</h2>
+          <div class="updates-grid">
+            <div class="update-card"><h4>♻️ E‑waste drive</h4><p>March 25 – bring old electronics to Central Park.</p></div>
+            <div class="update-card"><h4>🧹 200 volunteers</h4><p>Cleaned 12km of riverbank. Join next time!</p></div>
+            <div class="update-card"><h4>📱 New in app</h4><p>Real‑time push notifications for your complaint.</p></div>
+          </div>
+        </section>
+        <section style="background:linear-gradient(145deg,#2c4d34,#416d4a); color:white; text-align:center; padding:5rem 2rem;">
+          <h2 style="font-size:2.8rem; color:#ffeec9;">Make your voice heard</h2>
+          <p style="font-size:1.3rem; margin:1rem 0 2rem;">Together we keep the city pristine.</p>
+          <a href="#complaint" class="main-btn" style="background:#ffd58c; color:#1d3d2a;">Submit complaint</a>
+        </section>
+      `,
+
+      // ********** SERVICES PAGE **********
+      services: `
+        <section class="page-header"><h1>Our services</h1><p>Comprehensive solutions for a cleaner city.</p></section>
+        <section style="padding:5rem 5%;">
+          <div class="cards-grid">
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Report garbage</h3><p>24/7 complaint registration with photo.</p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Track complaint</h3><p>Live timeline & notifications.</p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Recycling centers</h3><p>Map with directions & materials.</p></div></div>
+            <div class="premium-card"><img src="https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"><div class="card-content"><h3>Clean city</h3><p>Volunteer & awareness programs.</p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Bulk pickup</h3><p>Schedule large item collection.</p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Municipal analytics</h3><p>Dashboards for cities.</p></div></div>
+          </div>
+        </section>
+      `,
+
+      // ********** COMPLAINT PAGE **********
+      complaint: `
+        <section class="page-header"><h1>Submit a complaint</h1><p>Let us know about garbage issues in your area.</p></section>
+        <div class="form-container">
+          <form onsubmit="event.preventDefault(); alert('Complaint submitted (demo)');">
+            <div class="form-group"><label>Full name</label><input type="text" placeholder="e.g. Priya K."></div>
+            <div class="form-group"><label>Location</label><input type="text" placeholder="Street, landmark, city"></div>
+            <div class="form-group"><label>Type of garbage</label><select><option>Household</option><option>Construction</option><option>Electronic</option><option>Other</option></select></div>
+            <div class="form-group"><label>Description</label><textarea rows="4" placeholder="Describe the issue..."></textarea></div>
+            <div class="form-group"><label>Upload image (optional)</label><input type="file"></div>
+            <button type="submit" class="main-btn" style="font-size:1.2rem;">Submit complaint</button>
+          </form>
+        </div>
+      `,
+
+      // ********** TRACK PAGE **********
+      track: `
+        <section class="page-header"><h1>Track your complaint</h1><p>Enter your complaint ID to see live status.</p></section>
+        <div class="form-container" style="max-width:500px;">
+          <form onsubmit="event.preventDefault(); document.getElementById('trackResult').style.display='block';">
+            <div class="form-group"><label>Complaint ID</label><input type="text" placeholder="e.g. CW-1280"></div>
+            <button type="submit" class="main-btn" style="font-size:1.2rem;">Track now</button>
+          </form>
+          <div id="trackResult" style="display:none; margin-top:2rem; padding:1.5rem; background:#eef7e8; border-radius:20px;">
+            <p><strong>Status:</strong> <span style="color:#1f472b;">In progress · crew assigned</span></p>
+            <p>Estimated collection: today 4 PM</p>
+          </div>
+        </div>
+      `,
+
+      // ********** RECYCLE PAGE (with park image) **********
+      recycle: `
+        <section class="page-header"><h1>Recycling centers</h1><p>Find the nearest drop‑off points for recyclables.</p></section>
+        <section style="padding:4rem 5%;">
+          <div class="cards-grid">
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Eco Station Central</h3><p>123 Greenway · plastic, glass, paper</p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Northside Recycling</h3><p>45 College Ave · e‑waste, metals</p></div></div>
+            <div class="premium-card">
+              <img src="https://images.pexels.com/photos/917510/pexels-photo-917510.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="South Park Depot">
+              <div class="card-content"><h3>South Park Depot</h3><p>7th Street · hazardous waste, paint, chemicals</p></div>
+            </div>
+          </div>
+        </section>
+      `,
+
+      // ********** CONTACT PAGE **********
+      contact: `
+        <section class="page-header"><h1>Contact us</h1><p>We're here to help — reach out anytime.</p></section>
+        <div class="form-container">
+          <form onsubmit="event.preventDefault(); alert('Message sent (demo)');">
+            <div class="form-group"><label>Name</label><input type="text"></div>
+            <div class="form-group"><label>Email</label><input type="email"></div>
+            <div class="form-group"><label>Message</label><textarea rows="4"></textarea></div>
+            <button type="submit" class="main-btn" style="font-size:1.2rem;">Send message</button>
+          </form>
+          <div style="margin-top:3rem; text-align:center;">
+            <p><i class="fas fa-phone-alt"></i> 1800-221-332</p>
+            <p><i class="fas fa-envelope"></i> support@citywaste.gov</p>
+          </div>
+        </div>
+      `,
+
+      // ********** DASHBOARD PAGE **********
+      dashboard: `
+        <section class="page-header"><h1>Your dashboard</h1><p>Overview of your complaints and activity.</p></section>
+        <section style="padding:4rem 5%;">
+          <div class="cards-grid">
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1507680434567-5739c80be1ac?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Active complaints</h3><p>2 ongoing · <a href="#track" style="color:#1f472b;">track</a></p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>History</h3><p>12 resolved · view details</p></div></div>
+            <div class="premium-card"><img src="https://images.unsplash.com/photo-1554224154-22dec7ec8818?q=80&w=2070&auto=format&fit=crop"><div class="card-content"><h3>Notifications</h3><p>Collection tomorrow 9am</p></div></div>
+          </div>
+        </section>
+      `
+    };
+
+    function loadPage() {
+      let hash = window.location.hash.substring(1) || 'home';
+      if (!pages.hasOwnProperty(hash)) hash = 'home';
+      document.getElementById('page-content').innerHTML = pages[hash];
+      setActive(hash);
+    }
+
+    window.addEventListener('hashchange', loadPage);
+    loadPage();
+  })();
+</script>
+
+</body>
+</html>

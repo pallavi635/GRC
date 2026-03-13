@@ -1,0 +1,60 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Submit Complaint</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Submit Complaint</h1>
+</header>
+
+<nav class="navbar">
+<a href="dashboard.html">Home</a>
+<a href="complaint.html">Submit Complaint</a>
+<a href="mycomplaints.html">My Complaints</a>
+<a href="profile.html">Profile</a>
+<a href="index.html">Logout</a>
+</nav>
+
+<div class="container">
+
+<form id="complaintForm">
+
+<label>Location</label>
+<input type="text" id="location" required>
+
+<label>Issue</label>
+<select id="issue">
+<option>Uncollected Garbage</option>
+<option>Overflowing Bin</option>
+<option>Illegal Dumping</option>
+<option>Bad Smell</option>
+</select>
+
+<label>Description</label>
+<textarea id="description"></textarea>
+
+<label>Upload Image</label>
+<input type="file" id="image">
+
+<button type="submit">Submit Complaint</button>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+```
+<label>Upload Garbage Image</label>
+<input type="file" id="image" accept="image/*">
+
+<img id="previewImage" width="200" style="margin-top:10px;display:none;">
